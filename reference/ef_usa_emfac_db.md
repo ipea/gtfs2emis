@@ -1,13 +1,13 @@
 # Emission factors from California Air Resources Board (EMFAC Model)
 
 Running exhaust emissions factors from [EMFAC2017
-model](https://arb.ca.gov/emfac/emissions-inventory). The model
+model](https://emfac.arb.ca.gov/emissions-inventory/). The model
 generates emission factors (EF) of urban buses in California (United
 States), considering different pollutants, years of reference, model
 year, fuel, speed ranges, type of regions, model version, and type of
 season. Currently, the package supports EFs only for "Statewide" region
 type, and "Annual" season. Specific data of other regions and seasons
-can be download at \<<https://arb.ca.gov/emfac/emissions-inventory>\>.
+can be download at \<<https://emfac.arb.ca.gov/emissions-inventory/>\>.
 
 ## Usage
 
@@ -48,17 +48,17 @@ A data.table with 79198 rows and 8 variables:
 
 ## Source
 
-<https://arb.ca.gov/emfac/emissions-inventory>
+<https://emfac.arb.ca.gov/emissions-inventory/>
 
 ## Details
 
 The function returns the data in a data.frame format. The R script used
 to process the raw EMFAC database can be found in the repository
-\<<https://github.com/ipeaGIT/gtfs2emis/blob/master/data-raw/ef_usa_emfac_db.R>\>.
+\<<https://github.com/ipea/gtfs2emis/blob/master/data-raw/ef_usa_emfac_db.R>\>.
 
 ## See also
 
 Other emission factor data:
-[`ef_brazil_cetesb_db`](https://ipeagit.github.io/gtfs2emis/reference/ef_brazil_cetesb_db.md),
-[`ef_europe_emep_db`](https://ipeagit.github.io/gtfs2emis/reference/ef_europe_emep_db.md),
-[`ef_usa_moves_db`](https://ipeagit.github.io/gtfs2emis/reference/ef_usa_moves_db.md)
+[`ef_brazil_cetesb_db`](https://ipea.github.io/gtfs2emis/reference/ef_brazil_cetesb_db.md),
+[`ef_europe_emep_db`](https://ipea.github.io/gtfs2emis/reference/ef_europe_emep_db.md),
+[`ef_usa_moves_db`](https://ipea.github.io/gtfs2emis/reference/ef_usa_moves_db.md)

@@ -19,12 +19,15 @@ slope_class_europe_emep(tp_model, heightfile, keep = FALSE)
 
 - tp_model:
 
-  LineString Simple Feature; transport model output.
+  LineString Simple Feature; transport model output. Geometries must be
+  LINESTRING and have a coordinate reference system; `dist` is in km (or
+  a `units` length).
 
 - heightfile:
 
   character or raster data; The raster file with height data, or its
-  filepath.
+  filepath. Its coordinate reference system may differ from the one of
+  `tp_model`.
 
 - keep:
 
@@ -34,7 +37,8 @@ slope_class_europe_emep(tp_model, heightfile, keep = FALSE)
 
 ## Value
 
-The transport model with slope information.
+The transport model (`sf`) with all its columns and a `slope_class`
+column.
 
 ## Slopes classification:
 
@@ -44,7 +48,12 @@ The transport model with slope information.
 -0.02 \| \| slope \> -0.010 & slope \<= +0.010 \| +0.00 \| \| slope \>
 +0.010 & slope \<= +0.030 \| +0.02 \| \| slope \> +0.030 & slope \<=
 +0.050 \| +0.04 \| \| slope \> +0.050 & slope \<= +0.070 \| +0.06 \| \|
-slope \> +0.070 \| -0.06 \|
+slope \> +0.070 \| +0.06 \|
+
+Heights are read at the first and last vertex of each segment, after
+projecting them to the coordinate reference system of `heightfile`.
+Segments with no height (outside the raster) are treated as flat (slope
+0), with a warning.
 
 ## Examples
 
@@ -62,15 +71,19 @@ tp_model <- transport_model(gtfs_data = gtfs_small,
                             min_speed = 2,
                             max_speed = 80,
                             new_speed = 20,
-                            spatial_resolution = 100,
-                            parallel = FALSE)
+                            spatial_resolution = 100)
 
 # read raster file
 raster_cur <- system.file("extdata/bra_cur-srtm.tif", package = "gtfs2emis")
 
 tp_model_slope <- slope_class_europe_emep(tp_model,raster_cur)
 }
-#> Converting shapes to sf objects
-#> Processing the data
+#> ℹ Converting shapes to sf objects
+#> Using 2 threads
+#> ✔ Converting shapes to sf objects [22ms]
+#> 
+#> ℹ Processing the data
+#> ✔ Processing the data [45ms]
+#> 
 # }
 ```

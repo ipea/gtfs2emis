@@ -46,8 +46,9 @@ ef_scaled_euro(
 
 - pollutant:
 
-  character. Pollutant: "FC", "CO2", "CO", "NOx", "VOC", "PM10", "EC",
-  "CH4", "NH3", "N2O", "FC" (fuel consumption).
+  character. Pollutant: "FC" (fuel consumption), "CO2", "CO", "NOx",
+  "VOC", "PM10", "CH4", "NH3" or "N2O". "EC" (energy consumption, MJ/km)
+  is not supported.
 
 - fuel:
 
@@ -71,12 +72,13 @@ ef_scaled_euro(
 
   numeric. Slope gradient, categorized in -0.06, -0.04, -0.02, 0.00,
   0.02, 0.04 and 0.06. Negative gradients means downhills and positive
-  uphills. Default is 0.0.
+  uphills. Default is 0.0. Either one value or one per `speed`.
 
 - load:
 
   numeric. Passenger load ratio, classified in 0.0, 0.5 and 1.0. Default
-  is 0.5.
+  is 0.5. `slope` and `load` change only the speed-dependent EMEP/EEA
+  factor; the reference at `SDC` always uses slope 0 and load 0.5.
 
 - fcorr:
 
@@ -116,11 +118,11 @@ approach applies for other input arguments. See more in the examples.
 ## See also
 
 Other Emission factor model:
-[`ef_brazil_cetesb()`](https://ipeagit.github.io/gtfs2emis/reference/ef_brazil_cetesb.md),
-[`ef_europe_emep()`](https://ipeagit.github.io/gtfs2emis/reference/ef_europe_emep.md),
-[`ef_usa_emfac()`](https://ipeagit.github.io/gtfs2emis/reference/ef_usa_emfac.md),
-[`ef_usa_moves()`](https://ipeagit.github.io/gtfs2emis/reference/ef_usa_moves.md),
-[`emi_europe_emep_wear()`](https://ipeagit.github.io/gtfs2emis/reference/emi_europe_emep_wear.md)
+[`ef_brazil_cetesb()`](https://ipea.github.io/gtfs2emis/reference/ef_brazil_cetesb.md),
+[`ef_europe_emep()`](https://ipea.github.io/gtfs2emis/reference/ef_europe_emep.md),
+[`ef_usa_emfac()`](https://ipea.github.io/gtfs2emis/reference/ef_usa_emfac.md),
+[`ef_usa_moves()`](https://ipea.github.io/gtfs2emis/reference/ef_usa_moves.md),
+[`emi_europe_emep_wear()`](https://ipea.github.io/gtfs2emis/reference/emi_europe_emep_wear.md)
 
 ## Examples
 

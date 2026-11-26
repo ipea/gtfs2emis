@@ -2,13 +2,13 @@
 
 Returns a vector or data.frame of emission factors for buses based on
 the [California EMission Factor model
-(EMFAC2017)](https://arb.ca.gov/emfac/). The model considers emission
+(EMFAC2017)](https://emfac.arb.ca.gov/). The model considers emission
 factors (EF) of urban buses in California (United States), considering
 different pollutants, years of reference, model year, fuel, speed
 ranges, type of regions, model version, and type of season. The
 gtfs2emis package currently supports EF only for "Statewide" region
 type, and "Annual" season. Specific data of these variables can be
-download at \<<https://arb.ca.gov/emfac/emissions-inventory>\>.
+download at \<<https://emfac.arb.ca.gov/emissions-inventory/>\>.
 
 ## Usage
 
@@ -25,7 +25,7 @@ ef_usa_emfac(
 
 ## Source
 
-<https://arb.ca.gov/emfac/>
+<https://emfac.arb.ca.gov/>
 
 ## Arguments
 
@@ -72,11 +72,11 @@ model_year.
 ## See also
 
 Other Emission factor model:
-[`ef_brazil_cetesb()`](https://ipeagit.github.io/gtfs2emis/reference/ef_brazil_cetesb.md),
-[`ef_europe_emep()`](https://ipeagit.github.io/gtfs2emis/reference/ef_europe_emep.md),
-[`ef_scaled_euro()`](https://ipeagit.github.io/gtfs2emis/reference/ef_scaled_euro.md),
-[`ef_usa_moves()`](https://ipeagit.github.io/gtfs2emis/reference/ef_usa_moves.md),
-[`emi_europe_emep_wear()`](https://ipeagit.github.io/gtfs2emis/reference/emi_europe_emep_wear.md)
+[`ef_brazil_cetesb()`](https://ipea.github.io/gtfs2emis/reference/ef_brazil_cetesb.md),
+[`ef_europe_emep()`](https://ipea.github.io/gtfs2emis/reference/ef_europe_emep.md),
+[`ef_scaled_euro()`](https://ipea.github.io/gtfs2emis/reference/ef_scaled_euro.md),
+[`ef_usa_moves()`](https://ipea.github.io/gtfs2emis/reference/ef_usa_moves.md),
+[`emi_europe_emep_wear()`](https://ipea.github.io/gtfs2emis/reference/emi_europe_emep_wear.md)
 
 ## Examples
 

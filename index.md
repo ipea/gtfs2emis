@@ -4,11 +4,11 @@
 Version](https://www.r-pkg.org/badges/version/gtfs2emis)](https://CRAN.R-project.org/package=gtfs2emis)
 [![CRAN/METACRAN Total
 downloads](https://cranlogs.r-pkg.org/badges/grand-total/gtfs2emis?color=blue)](https://CRAN.R-project.org/package=gtfs2emis)
-[![R-CMD-check](https://github.com/ipeaGIT/gtfs2emis/workflows/R-CMD-check/badge.svg)](https://github.com/ipeaGIT/gtfs2emis/actions)
+[![R-CMD-check](https://github.com/ipea/gtfs2emis/workflows/R-CMD-check/badge.svg)](https://github.com/ipea/gtfs2emis/actions)
 [![Lifecycle:
 experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html)
 [![Codecov test
-coverage](https://codecov.io/gh/ipeaGIT/gtfs2emis/branch/master/graph/badge.svg)](https://app.codecov.io/gh/ipeaGIT/gtfs2emis?branch=master)
+coverage](https://codecov.io/gh/ipea/gtfs2emis/branch/master/graph/badge.svg)](https://app.codecov.io/gh/ipea/gtfs2emis?branch=master)
 [![DOI](https://img.shields.io/badge/DOI-10.1016/j.trd.2023.103757-blue)](https://doi.org/10.1016/j.trd.2023.103757)
 
 **gtfs2emis** is an R package to estimate the emission levels of public
@@ -24,7 +24,7 @@ be extracted in different formats, supporting analysis of how emission
 levels vary across space, time, and by fleet characteristics. A full
 description of the methods used in the gtfs2emis model is presented in
 [Vieira, Pereira and Andrade
-(2022)](https://doi.org/10.31219/osf.io/8m2cy).
+(2023)](https://doi.org/10.1016/j.trd.2023.103757).
 
 ## Installation
 
@@ -37,8 +37,7 @@ install.packages("gtfs2emis")
 library(gtfs2emis)
 
 # or use the development version with latest features
-utils::remove.packages('gtfs2emis')
-devtools::install_github("ipeaGIT/gtfs2emis")
+devtools::install_github("ipea/gtfs2emis")
 library(gtfs2emis)
 ```
 
@@ -46,33 +45,33 @@ library(gtfs2emis)
 
 The `gtfs2emis` package has two core functions.
 
-1.  [`transport_model()`](https://ipeagit.github.io/gtfs2emis/reference/transport_model.md)
-    converts GTFS data into a GPS-like table with the space-time
-    positions and speeds of public transport vehicles. The only input
-    required is a `GTFS.zip` feed.
+1.  [`transport_model()`](https://ipea.github.io/gtfs2emis/reference/transport_model.md)
+    converts GTFS data into an `sf` object of road segments between
+    consecutive stops, with the times, distances and speeds of public
+    transport vehicles. The only input required is a `GTFS.zip` feed.
 
-2.  [`emission_model()`](https://ipeagit.github.io/gtfs2emis/reference/emission_model.md)
+2.  [`emission_model()`](https://ipea.github.io/gtfs2emis/reference/emission_model.md)
     estimates hot-exhaust emissions based on four inputs:
 
 - 1.  the result from the
-      [`transport_model()`](https://ipeagit.github.io/gtfs2emis/reference/transport_model.md);
+      [`transport_model()`](https://ipea.github.io/gtfs2emis/reference/transport_model.md);
 - 2.  a `data.frame` with info on fleet characteristics;
 - 3.  a `string` indicating which emission factor model should be
       considered;
 - 4.  a `string` indicating which pollutants should be estimated.
 
 To help users analyze the output from
-[`emission_model()`](https://ipeagit.github.io/gtfs2emis/reference/emission_model.md),
+[`emission_model()`](https://ipea.github.io/gtfs2emis/reference/emission_model.md),
 the `gtfs2emis` package has few functions:
 
-3.  [`emis_to_dt()`](https://ipeagit.github.io/gtfs2emis/reference/emis_to_dt.md)
+3.  [`emis_to_dt()`](https://ipea.github.io/gtfs2emis/reference/emis_to_dt.md)
     to convert the output of
-    [`emission_model()`](https://ipeagit.github.io/gtfs2emis/reference/emission_model.md)
+    [`emission_model()`](https://ipea.github.io/gtfs2emis/reference/emission_model.md)
     from `list` to `data.table`.
-4.  [`emis_summary()`](https://ipeagit.github.io/gtfs2emis/reference/emis_summary.md)
+4.  [`emis_summary()`](https://ipea.github.io/gtfs2emis/reference/emis_summary.md)
     to aggregate emission estimates by the time of the day, vehicle
     type, or road segment.
-5.  [`emis_grid()`](https://ipeagit.github.io/gtfs2emis/reference/emis_grid.md)
+5.  [`emis_grid()`](https://ipea.github.io/gtfs2emis/reference/emis_grid.md)
     to spatially aggregate emission estimates using any custom spatial
     grid or polygons.
 
@@ -87,10 +86,10 @@ follows.
 ### 1. Run transport model
 
 The first step is to use the
-[`transport_model()`](https://ipeagit.github.io/gtfs2emis/reference/transport_model.md)
-function to convert GTFS data into a GPS-like table, so that we can get
-the space-time position and speed of each vehicle of the public
-transport system at high spatial and temporal resolutions.
+[`transport_model()`](https://ipea.github.io/gtfs2emis/reference/transport_model.md)
+function to convert GTFS data into road segments between consecutive
+stops, so that we get the time, distance and speed of each vehicle of
+the public transport system on every segment of its trips.
 
 ``` r
 
@@ -99,7 +98,7 @@ gtfs_file <- system.file("extdata/irl_dub_gtfs.zip", package = "gtfs2emis")
 gtfs <- gtfstools::read_gtfs(gtfs_file)
 
 # generate transport model
-tp_model <- transport_model(gtfs_data = gtfs,spatial_resolution = 100,parallel = TRUE) 
+tp_model <- transport_model(gtfs_data = gtfs,spatial_resolution = 100) 
 ```
 
 ### 2. Prepare fleet data
@@ -134,18 +133,18 @@ fleet_df
 ### 3. Run emission model
 
 In the final step, the
-[`emission_model()`](https://ipeagit.github.io/gtfs2emis/reference/emission_model.md)
+[`emission_model()`](https://ipea.github.io/gtfs2emis/reference/emission_model.md)
 function to estimate hot exhaust emissions of our public transport
 system. Here, the user needs to pass the results from
-[`transport_model()`](https://ipeagit.github.io/gtfs2emis/reference/transport_model.md),
+[`transport_model()`](https://ipea.github.io/gtfs2emis/reference/transport_model.md),
 some fleet data as described above, and select which emission factor
 model and pollutants should be considered (see the options available
 below). The output from
-[`emission_model()`](https://ipeagit.github.io/gtfs2emis/reference/emission_model.md)
+[`emission_model()`](https://ipea.github.io/gtfs2emis/reference/emission_model.md)
 is a `list` with several `vectors` and `data.frames` with emission
-estimates and related information such as vehicle variables (`fuel`,
-`age`, `tech`, `euro`, `fleet_composition`), travel variables (`slope`,
-`load`, `gps`) or pollution (`EF`, `emi`).
+estimates and related information such as vehicle variables (`veh_type`,
+`euro`, `fuel`, `tech`, `fleet_composition`), travel variables (`slope`,
+`load`, `speed`, `tp_model`) or pollution (`EF`, `emi`).
 
 ``` r
 
@@ -157,9 +156,10 @@ emi_list <- emission_model(tp_model = tp_model
 
 names(emi_list)
 #>  [1] "pollutant"         "veh_type"          "euro"             
-#>  [4] "fuel"              "tech"              "slope"            
-#>  [7] "load"              "speed"             "EF"               
-#> [10] "emi"               "fleet_composition" "tp_model"
+#>  [4] "fuel"              "tech"              "process"          
+#>  [7] "slope"             "load"              "speed"            
+#> [10] "EF"                "emi"               "tp_model"         
+#> [13] "fleet_composition"
 ```
 
 ## Emission factor models and pollutants available
@@ -176,7 +176,7 @@ emission factor models:
     European Monitoring and Evaluation Programme, developed by the
     European Environment Agency (EEA).
 - United States
-  - [EMFAC2017/CARB](https://arb.ca.gov/emfac/): California Emission
+  - [EMFAC2017/CARB](https://emfac.arb.ca.gov/): California Emission
     Factor model, developed by the California Air Resources Board
     (CARB).
   - [MOVES3/EPA](https://www.epa.gov/moves): Vehicle Emission Simulator,
@@ -186,9 +186,9 @@ emission factor models:
 
 | Source | Pollutants |
 |----|----|
-| CETESB | CH4, CO, CO2, ETOH, FC (Fuel Consumption), FS (Fuel Sales), gCO2/KWH, gD/KWH, HC, KML, N2O, NH3, NMHC, NO, NO2, NOx, PM10 and RCHO |
+| CETESB | CH4, CO, CO2, FC (Fuel Consumption), gCO2/KWH, gD/KWH, HC, KML, N2O, NH3, NMHC, NO, NO2, NOx and PM10 |
 | EMFAC2017/CARB | CH4, CO, CO2, N2O, NOx, PM10, PM25, ROG (Reactive Organic Gases), SOX, and TOG (Total Organic Gases) |
-| EMEP/EEA | CH4, CO, CO2, EC, FC, N2O, NH3, NOx, PM10, SPN23 (#kWh), and VOC |
+| EMEP/EEA | CH4, CO, CO2, EC, FC, N2O, NH3, NOx, PM10, and VOC |
 | MOVES3/EPA | CH4, CO, CO2, EC, HONO, N2O, NH3, NH4, NO, NO2, NO3, NOx, PM10, PM25, SO2, THC, TOG, and VOC |
 
 #### Fleet characteristics required by each emission factor model
@@ -196,7 +196,7 @@ emission factor models:
 | Source | Buses | Characteristics |
 |----|----|----|
 | CETESB | Micro, Standard, Articulated | Age, Fuel, EURO standard |
-| EMEP/EAA | Micro, Standard, Articulated | Fuel, EURO standard, technology, load, slope |
+| EMEP/EEA | Micro, Standard, Articulated | Fuel, EURO standard, technology, load, slope |
 | EMFAC2017/CARB | Urban Buses | Age, Fuel |
 | MOVES3/EPA | Urban Buses | Age, Fuel |
 
@@ -217,13 +217,13 @@ Check out the guides for learning everything there is to know about all
 the different features:
 
 - [Getting
-  started](https://ipeagit.github.io/gtfs2emis/articles/gtfs2emis_intro_vignette.html)
+  started](https://ipea.github.io/gtfs2emis/articles/gtfs2emis_intro_vignette.html)
 - [Defining Fleet
-  data](https://ipeagit.github.io/gtfs2emis/articles/gtfs2emis_fleet_data.html)
+  data](https://ipea.github.io/gtfs2emis/articles/gtfs2emis_fleet_data.html)
 - [Exploring Emission
-  Factors](https://ipeagit.github.io/gtfs2emis/articles/gtfs2emis_emission_factor.html)
+  Factors](https://ipea.github.io/gtfs2emis/articles/gtfs2emis_emission_factor.html)
 - [Exploring Non Exhaust Emission
-  Factors](https://ipeagit.github.io/gtfs2emis/articles/gtfs2emis_non_exhaust_ef.html)
+  Factors](https://ipea.github.io/gtfs2emis/articles/gtfs2emis_non_exhaust_ef.html)
 
 ### **Related packages**
 
