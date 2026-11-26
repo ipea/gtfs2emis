@@ -160,7 +160,7 @@ emission factor models:
         European Monitoring and Evaluation Programme, developed by the
         European Environment Agency (EEA).
 -   United States
-    -   [EMFAC2017/CARB](https://arb.ca.gov/emfac/): California Emission
+    -   [EMFAC2017/CARB](https://emfac.arb.ca.gov/): California Emission
         Factor model, developed by the California Air Resources Board
         (CARB).
     -   [MOVES3/EPA](https://www.epa.gov/moves): Vehicle Emission

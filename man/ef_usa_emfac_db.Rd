@@ -20,18 +20,18 @@ such as "5-10", "10-15", "15-20", "20-25", "25-30", "30-35", "35-40", "40-45", "
 }
 }
 \source{
-\url{https://arb.ca.gov/emfac/emissions-inventory}
+\url{https://emfac.arb.ca.gov/emissions-inventory/}
 }
 \usage{
 ef_usa_emfac_db
 }
 \description{
-Running exhaust emissions factors from \href{https://arb.ca.gov/emfac/emissions-inventory}{EMFAC2017 model}.
+Running exhaust emissions factors from \href{https://emfac.arb.ca.gov/emissions-inventory/}{EMFAC2017 model}.
 The model generates emission factors (EF) of urban buses in California (United States), considering
 different pollutants, years of reference, model year, fuel, speed ranges,
 type of regions, model version, and type of season. Currently, the package
 supports EFs only for "Statewide" region type, and "Annual" season.
-Specific data of other regions and seasons can be download at <\url{https://arb.ca.gov/emfac/emissions-inventory}>.
+Specific data of other regions and seasons can be download at <\url{https://emfac.arb.ca.gov/emissions-inventory/}>.
 }
 \details{
 The function returns the data in a data.frame format. The R script used to process

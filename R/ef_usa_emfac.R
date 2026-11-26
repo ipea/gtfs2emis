@@ -3,13 +3,13 @@
 #' 
 #' @description 
 #' Returns a vector or data.frame of emission factors for buses based on the
-#' [California EMission Factor model (EMFAC2017)](https://arb.ca.gov/emfac/). 
+#' [California EMission Factor model (EMFAC2017)](https://emfac.arb.ca.gov/). 
 #' The model considers emission factors (EF) of urban buses in California 
 #' (United States), considering different pollutants, years of reference, model 
 #' year, fuel, speed ranges, type of regions, model version, and type of season. 
 #' The gtfs2emis package currently supports EF only for "Statewide" region type, 
 #' and "Annual" season.  Specific data of these variables can be download at 
-#' <<https://arb.ca.gov/emfac/emissions-inventory>>.
+#' <<https://emfac.arb.ca.gov/emissions-inventory/>>.
 #'
 #' @param pollutant character. Pollutants: "CH4" (Methane), "CO" (Carbon 
 #'        Monoxide), "CO2" (Carbon Dioxide), "N2O" (Nitrous Oxide), "NOx" 
@@ -26,7 +26,7 @@
 #' @template as_list
 #' 
 #' @return List or data.table. Emission factors in units 'g/km' by speed and model_year.
-#' @source \url{https://arb.ca.gov/emfac/}
+#' @source \url{https://emfac.arb.ca.gov/}
 #' 
 #' @family Emission factor model
 #' 

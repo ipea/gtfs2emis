@@ -1,12 +1,12 @@
-# gtfs2emis (development version)
+# gtfs2emis 0.2.0
 
 - Errors and messages now use {cli}. All errors have class `gtfs2emis_error`, and a missing emission-factor combination has class `gtfs2emis_missing_ef`, so they can be caught with `tryCatch()`. Input checks still use {checkmate}. Error and message wording changed, so code that matches the old text with a regular expression may need updating. New dependencies: cli, rlang.
 - `emis_summary()` no longer calls a {testthat} function at run time, so it works without {testthat} installed.
 - The vignettes were rewritten for clarity, with consistently formatted code. They now state what `emission_model()` does with a detailed fleet table: it does not read `shape_id`, so route-specific fleets need one `emission_model()` call per group of shapes.
-- Links now point to the new GitHub organisation and website (`github.com/ipea/gtfs2emis`, <https://ipea.github.io/gtfs2emis/>), replacing the old `ipeaGIT` addresses.
+- Links now point to the new GitHub organisation and website (`github.com/ipea/gtfs2emis`, <https://ipea.github.io/gtfs2emis/>), replacing the old `ipeaGIT` addresses. Links to EMFAC point to its new address (<https://emfac.arb.ca.gov/>).
 - `emi_europe_emep_wear()` documentation listed `"Coaches Std >18 t"` as a `veh_type`; the accepted value is `"Coaches Std <=18 t"`.
 - `transport_model()` was rewritten for the new {gtfs2gps} interface. It runs `gtfs2gps::gtfs2gps()` once on the whole feed, in memory, after limiting speeds with `gtfstools::set_min_speed()` and `gtfstools::set_max_speed()`. Results change:
-  - It requires the development version of {gtfs2gps} (>= 2.1-4.9000, installed from GitHub through `Remotes: ipea/gtfs2gps`): with gtfs2gps 2.1-4, some trips lost segments or got segments joining two trips (608 segments instead of 632 on the Detroit example feed), and an empty feed crashed R. Until that version of {gtfs2gps} is on CRAN, this version of gtfs2emis can't be released there.
+  - It requires {gtfs2gps} >= 3.0-0: with gtfs2gps 2.1-4, some trips lost segments or got segments joining two trips (608 segments instead of 632 on the Detroit example feed), and an empty feed crashed R.
   - Blank stop times are filled with `gtfstools::interpolate_stop_times()` before the speed limits are applied; the feed's own times are kept.
   - Trips now end at their last timed stop. They also start at their first timed stop, so the parts of a shape before the first stop and after the last stop of a trip are no longer returned, and distances and emissions are lower (about 19% less distance on the Curitiba example feed).
   - Trips on shapes shared by several routes are no longer dropped. All the trips of shapes shared by several routes or stop patterns are now converted, so emissions on those shapes are higher.

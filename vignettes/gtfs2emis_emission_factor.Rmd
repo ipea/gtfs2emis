@@ -39,7 +39,7 @@ on how the factors were derived.
 - United States, Environmental Protection Agency:
   [MOVES3](https://www.epa.gov/moves)
 - United States, California Air Resources Board:
-  [EMFAC2017](https://arb.ca.gov/emfac/emissions-inventory)
+  [EMFAC2017](https://emfac.arb.ca.gov/emissions-inventory/)
 - Europe, European Environment Agency:
   [EMEP/EEA](https://www.eea.europa.eu//publications/emep-eea-guidebook-2019)
 

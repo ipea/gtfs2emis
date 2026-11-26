@@ -50,12 +50,12 @@
 
 #' Emission factors from California Air Resources Board (EMFAC Model)
 #' 
-#' Running exhaust emissions factors from [EMFAC2017 model](https://arb.ca.gov/emfac/emissions-inventory).
+#' Running exhaust emissions factors from [EMFAC2017 model](https://emfac.arb.ca.gov/emissions-inventory/).
 #'  The model generates emission factors (EF) of urban buses in California (United States), considering 
 #' different pollutants, years of reference, model year, fuel, speed ranges,
 #' type of regions, model version, and type of season. Currently, the package 
 #' supports EFs only for "Statewide" region type, and "Annual" season. 
-#' Specific data of other regions and seasons can be download at <<https://arb.ca.gov/emfac/emissions-inventory>>.
+#' Specific data of other regions and seasons can be download at <<https://emfac.arb.ca.gov/emissions-inventory/>>.
 #' 
 #' The function returns the data in a data.frame format. The R script used to process 
 #' the raw EMFAC database can be found in the repository
@@ -75,7 +75,7 @@
 #'  such as "5-10", "10-15", "15-20", "20-25", "25-30", "30-35", "35-40", "40-45", "45-50"
 #'   "50-55", "55-60", "60-65", "65-70", "70-75", "75-80", "80-85", "85-90", ">90" mph (miles/h)}
 #' }
-#' @source \url{https://arb.ca.gov/emfac/emissions-inventory}
+#' @source \url{https://emfac.arb.ca.gov/emissions-inventory/}
 #' @family emission factor data
 "ef_usa_emfac_db" # data(ef_usa_emfac_db)
 
