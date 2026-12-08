@@ -24,7 +24,7 @@ Authors@R: c(
                 comment = c(ORCID = "0000-0002-3162-1905")),
             person(given = "Ipea - Institute for Applied Economic Research",
                 role = c("cph", "fnd")))
-Description: A bottom up model to estimate the emission levels of public transport systems based on General Transit Feed Specification (GTFS) data. The package requires two main inputs: i) Public transport data in the GTFS standard format; and ii) Some basic information on fleet characteristics such as fleet age, technology, fuel and Euro stage. As it stands, the package estimates several pollutants at high spatial and temporal resolutions. Pollution levels can be calculated for specific transport routes, trips, time of the day or for the transport system as a whole. The output with emission estimates can be extracted in different formats, supporting analysis on how emission levels vary across space, time and by fleet characteristics. A full description of the methods used in the 'gtfs2emis' model is presented in Vieira, J. P. B.; Pereira, R. H. M.; Andrade, P. R. (2022) <doi:10.31219/osf.io/8m2cy>.
+Description: A bottom up model to estimate the emission levels of public transport systems based on General Transit Feed Specification (GTFS) data. The package requires two main inputs: i) Public transport data in the GTFS standard format; and ii) Some basic information on fleet characteristics such as fleet age, technology, fuel and Euro stage. As it stands, the package estimates several pollutants at high spatial and temporal resolutions. Pollution levels can be calculated for specific transport routes, trips, time of the day or for the transport system as a whole. The output with emission estimates can be extracted in different formats, supporting analysis on how emission levels vary across space, time and by fleet characteristics. A full description of the methods used in the 'gtfs2emis' model is presented in Vieira, Pereira and Andrade (2023) <doi:10.1016/j.trd.2023.103757>.
 URL: https://ipea.github.io/gtfs2emis/ , https://github.com/ipea/gtfs2emis
 BugReports: https://github.com/ipea/gtfs2emis/issues
 License: MIT + file LICENSE
@@ -47,7 +47,6 @@ Imports:
 Suggests:
     ggplot2,
     knitr,
-    lwgeom,
     progressr,
     rmarkdown,
     testthat (>= 2.1.0)
