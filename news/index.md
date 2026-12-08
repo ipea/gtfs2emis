@@ -28,7 +28,7 @@
   accepted value is `"Coaches Std <=18 t"`.
 - [`transport_model()`](https://ipea.github.io/gtfs2emis/reference/transport_model.md)
   was rewritten for the new {gtfs2gps} interface. It runs
-  [`gtfs2gps::gtfs2gps()`](https://ipeagit.github.io/gtfs2gps/reference/gtfs2gps.html)
+  [`gtfs2gps::gtfs2gps()`](https://ipea.github.io/gtfs2gps/reference/gtfs2gps.html)
   once on the whole feed, in memory, after limiting speeds with
   [`gtfstools::set_min_speed()`](https://ipea.github.io/gtfstools/reference/set_min_speed.html)
   and

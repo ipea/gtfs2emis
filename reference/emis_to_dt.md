@@ -99,10 +99,10 @@ dt <- emis_to_dt(emi_list)
 }
 #> ℹ Converting shapes to sf objects
 #> Using 2 threads
-#> ✔ Converting shapes to sf objects [27ms]
+#> ✔ Converting shapes to sf objects [16ms]
 #> 
 #> ℹ Processing the data
-#> ✔ Processing the data [38ms]
+#> ✔ Processing the data [32ms]
 #> 
 # }
 ```

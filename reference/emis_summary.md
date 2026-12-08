@@ -104,10 +104,10 @@ emis_summary(emi_list
 }
 #> ℹ Converting shapes to sf objects
 #> Using 2 threads
-#> ✔ Converting shapes to sf objects [27ms]
+#> ✔ Converting shapes to sf objects [20ms]
 #> 
 #> ℹ Processing the data
-#> ✔ Processing the data [39ms]
+#> ✔ Processing the data [29ms]
 #> 
 #>    timestamp_hour pollutant     process              emi
 #>             <int>    <char>      <char>          <units>
