@@ -156,10 +156,10 @@ head(tp_model)
   }
 #> ℹ Converting shapes to sf objects
 #> Using 2 threads
-#> ✔ Converting shapes to sf objects [17ms]
+#> ✔ Converting shapes to sf objects [20ms]
 #> 
 #> ℹ Processing the data
-#> ✔ Processing the data [27ms]
+#> ✔ Processing the data [37ms]
 #> 
 #> Simple feature collection with 1 feature and 14 fields
 #> Geometry type: LINESTRING

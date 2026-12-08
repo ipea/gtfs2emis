@@ -292,10 +292,10 @@ emi_emfac <- emission_model(tp_model = tp_model
 }
 #> ℹ Converting shapes to sf objects
 #> Using 2 threads
-#> ✔ Converting shapes to sf objects [16ms]
+#> ✔ Converting shapes to sf objects [19ms]
 #> 
 #> ℹ Processing the data
-#> ✔ Processing the data [30ms]
+#> ✔ Processing the data [38ms]
 #> 
 # }
 ```

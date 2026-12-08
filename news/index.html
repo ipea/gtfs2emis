@@ -41,11 +41,11 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/ipea/gtfs2emis/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/ipea/gtfs2emis/blob/v0.2.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.2.0" id="gtfs2emis-020">gtfs2emis 0.2.0<a class="anchor" aria-label="anchor" href="#gtfs2emis-020"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.2.0" id="gtfs2emis-020">gtfs2emis 0.2.0<a class="anchor" aria-label="anchor" href="#gtfs2emis-020"></a></h2><p class="text-muted">CRAN release: 2026-12-08</p>
 <ul><li>Errors and messages now use {cli}. All errors have class <code>gtfs2emis_error</code>, and a missing emission-factor combination has class <code>gtfs2emis_missing_ef</code>, so they can be caught with <code><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch()</a></code>. Input checks still use {checkmate}. Error and message wording changed, so code that matches the old text with a regular expression may need updating. New dependencies: cli, rlang.</li>
 <li>
 <code><a href="../reference/emis_summary.html">emis_summary()</a></code> no longer calls a {testthat} function at run time, so it works without {testthat} installed.</li>

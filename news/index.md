@@ -2,6 +2,8 @@
 
 ## gtfs2emis 0.2.0
 
+CRAN release: 2026-12-08
+
 - Errors and messages now use {cli}. All errors have class
   `gtfs2emis_error`, and a missing emission-factor combination has class
   `gtfs2emis_missing_ef`, so they can be caught with
